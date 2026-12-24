@@ -1,6 +1,6 @@
 
 # Employee Leave Request Approval
-
+![Employee Leave Request Approval - Workflow Illustration](../../assets/employee-leave-approval.png)
 ## Project Overview
 
 A Microsoft Power Automate Cloud demo designed to automate employee leave requests, manager approvals, status updates, and email notifications.
