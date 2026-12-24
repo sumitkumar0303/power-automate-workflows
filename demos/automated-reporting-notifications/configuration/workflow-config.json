@@ -1,0 +1,214 @@
+
+{
+  "project": {
+    "name": "Automated Reporting & Notifications",
+    "version": "1.0.0",
+    "author": "Sumit Kumar",
+    "platform": "Microsoft Power Automate Cloud",
+    "type": "Technical Portfolio Demo",
+    "status": "Documented workflow design",
+    "importable": false
+  },
+  "configuration": {
+    "sharePointSite": "YOUR_SHAREPOINT_SITE_URL",
+    "documentLibrary": "Documents",
+    "excelWorkbook": "business-records.xlsx",
+    "excelTable": "BusinessRecords",
+    "reportingLogList": "Automated Reporting Log",
+    "notificationRecipient": "manager@example.com",
+    "businessTimeZone": "UTC",
+    "currency": "USD"
+  },
+  "connectors": [
+    {
+      "name": "Excel Online (Business)",
+      "purpose": "Business data retrieval"
+    },
+    {
+      "name": "SharePoint",
+      "purpose": "Workbook storage and reporting logs"
+    },
+    {
+      "name": "Office 365 Outlook",
+      "purpose": "Automated email report delivery"
+    }
+  ],
+  "trigger": {
+    "type": "Recurrence",
+    "frequency": "Week",
+    "interval": 1,
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "executionTime": "09:00",
+    "timeZone": "UTC"
+  },
+  "reportingPeriod": {
+    "type": "Previous calendar day",
+    "dateFormat": "yyyy-MM-dd",
+    "expressionExample": "formatDateTime(addDays(utcNow(),-1),'yyyy-MM-dd')",
+    "localTimeZoneAdjustmentRequired": true,
+    "scheduleLimitation": "Weekend records may be omitted under the weekday schedule."
+  },
+  "dataRetrieval": {
+    "connector": "Excel Online (Business)",
+    "action": "List rows present in a table",
+    "workbook": "business-records.xlsx",
+    "table": "BusinessRecords",
+    "paginationRecommended": true,
+    "requiredColumns": [
+      "RecordID",
+      "RecordDate",
+      "Department",
+      "Category",
+      "Description",
+      "Amount",
+      "Status"
+    ]
+  },
+  "dataFiltering": {
+    "action": "Filter array",
+    "field": "RecordDate",
+    "operator": "equals",
+    "valueSource": "Calculated reporting date"
+  },
+  "dataProcessing": {
+    "action": "Apply to each",
+    "executionMode": "Sequential",
+    "validateNumericValues": true,
+    "supportedStatuses": [
+      "Completed",
+      "Pending",
+      "Cancelled"
+    ],
+    "metrics": {
+      "totalRecords": {
+        "type": "Integer",
+        "initialValue": 0
+      },
+      "completedRecords": {
+        "type": "Integer",
+        "initialValue": 0
+      },
+      "pendingRecords": {
+        "type": "Integer",
+        "initialValue": 0
+      },
+      "cancelledRecords": {
+        "type": "Integer",
+        "initialValue": 0
+      },
+      "totalCompletedAmount": {
+        "type": "Float",
+        "initialValue": 0,
+        "includeStatus": "Completed"
+      },
+      "completionPercentage": {
+        "type": "Float",
+        "formula": "(completedRecords / totalRecords) * 100",
+        "zeroRecordValue": 0,
+        "divisionByZeroProtection": true
+      }
+    }
+  },
+  "reportGeneration": {
+    "format": "HTML",
+    "actions": [
+      "Compose",
+      "Create HTML table"
+    ],
+    "title": "Daily Business Performance Report",
+    "sections": [
+      "Reporting date",
+      "Summary metrics",
+      "Business record details",
+      "Generation timestamp"
+    ],
+    "sanitizeUntrustedText": true,
+    "noDataMessage": "No business records were found for the selected reporting date."
+  },
+  "notification": {
+    "connector": "Office 365 Outlook",
+    "action": "Send an email (V2)",
+    "recipient": "manager@example.com",
+    "subject": "Daily Business Performance Report",
+    "bodyFormat": "HTML",
+    "sendNoDataNotification": true
+  },
+  "reportingLog": {
+    "connector": "SharePoint",
+    "action": "Create item",
+    "list": "Automated Reporting Log",
+    "fields": [
+      "Title",
+      "ReportDate",
+      "ExecutionDate",
+      "TotalRecords",
+      "CompletedRecords",
+      "PendingRecords",
+      "CancelledRecords",
+      "TotalAmount",
+      "Recipient",
+      "Status",
+      "ErrorDetails"
+    ],
+    "supportedStatuses": [
+      "Sent",
+      "No Data",
+      "Failed"
+    ]
+  },
+  "plannedErrorHandling": {
+    "implemented": false,
+    "approach": "Scope actions and Configure run after",
+    "scenarios": [
+      "Excel workbook unavailable",
+      "Invalid Excel table configuration",
+      "Invalid numeric values",
+      "SharePoint connection failure",
+      "Insufficient permissions",
+      "Outlook email delivery failure"
+    ],
+    "proposedActions": [
+      "Capture available error details",
+      "Record failed execution when logging is available",
+      "Review Power Automate run history"
+    ]
+  },
+  "testing": {
+    "status": "Not executed",
+    "sampleData": "../sample-data/business-records.csv",
+    "expectedResults": [
+      {
+        "reportDate": "2027-01-11",
+        "totalRecords": 10,
+        "completedRecords": 7,
+        "pendingRecords": 2,
+        "cancelledRecords": 1,
+        "totalCompletedAmount": 4850.00,
+        "completionPercentage": 70
+      },
+      {
+        "reportDate": "2027-01-12",
+        "totalRecords": 5,
+        "completedRecords": 3,
+        "pendingRecords": 1,
+        "cancelledRecords": 1,
+        "totalCompletedAmount": 2600.00,
+        "completionPercentage": 60
+      }
+    ]
+  },
+  "security": {
+    "sampleDataOnly": true,
+    "credentialsIncluded": false,
+    "authenticatedConnectionsRequired": true,
+    "authorizedRecipientsRequired": true,
+    "restrictedWorkbookAccessRequired": true
+  },
+  "notes": "This JSON file is a conceptual configuration reference, not a native Power Automate export. Connector connections, expressions, calculations, scheduling, HTML formatting and error handling must be configured and tested manually. Expected results are calculated from fictional sample data and do not represent actual workflow execution."
+}
