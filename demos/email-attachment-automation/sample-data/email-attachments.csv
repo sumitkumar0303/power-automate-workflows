@@ -1,0 +1,11 @@
+MessageID,AttachmentID,EmailSubject,SenderEmail,AttachmentName,IsInline,ReceivedDate,ExpectedAction
+MSG-001,ATT-001,Monthly Invoice,accounts@example.com,invoice-001.pdf,false,2027-01-11T09:00:00Z,Save
+MSG-002,ATT-002,Sales Report,sales@example.com,sales-report.xlsx,false,2027-01-11T09:15:00Z,Save
+MSG-003,ATT-003,Customer Records,operations@example.com,customers.csv,false,2027-01-11T09:30:00Z,Save
+MSG-004,ATT-004,Business Proposal,marketing@example.com,proposal.docx,false,2027-01-11T10:00:00Z,Save
+MSG-005,ATT-005,Email Signature,support@example.com,signature.png,true,2027-01-11T10:15:00Z,Skip
+MSG-006,ATT-006,Unsupported Document,admin@example.com,archive.zip,false,2027-01-11T10:30:00Z,Skip
+MSG-007,ATT-007,Monthly Documents,finance@example.com,invoice-002.pdf,false,2027-01-11T11:00:00Z,Save
+MSG-007,ATT-008,Monthly Documents,finance@example.com,expenses.xlsx,false,2027-01-11T11:00:00Z,Save
+MSG-008,ATT-009,Duplicate Filename,accounts@example.com,invoice-001.pdf,false,2027-01-11T11:30:00Z,Save
+MSG-009,ATT-010,Quarterly Report,sales@example.com,REPORT.PDF,false,2027-01-11T12:00:00Z,Save
