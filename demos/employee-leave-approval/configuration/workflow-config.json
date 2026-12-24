@@ -1,0 +1,131 @@
+
+{
+  "project": {
+    "name": "Employee Leave Request Approval",
+    "version": "1.0.0",
+    "author": "Sumit Kumar",
+    "platform": "Microsoft Power Automate Cloud",
+    "type": "Technical Portfolio Demo",
+    "status": "Documented workflow design",
+    "importable": false
+  },
+  "configuration": {
+    "sharePointSite": "YOUR_SHAREPOINT_SITE_URL",
+    "sharePointList": "Employee Leave Requests",
+    "defaultStatus": "Pending"
+  },
+  "connectors": [
+    {
+      "name": "SharePoint",
+      "purpose": "Request storage and status updates"
+    },
+    {
+      "name": "Approvals",
+      "purpose": "Manager approval process"
+    },
+    {
+      "name": "Office 365 Outlook",
+      "purpose": "Employee email notifications"
+    }
+  ],
+  "trigger": {
+    "connector": "SharePoint",
+    "action": "When an item is created",
+    "list": "Employee Leave Requests"
+  },
+  "approval": {
+    "action": "Start and wait for an approval",
+    "type": "Approve/Reject - First to respond",
+    "title": "Employee Leave Request",
+    "assignedToField": "ManagerEmail",
+    "detailsFields": [
+      "EmployeeName",
+      "LeaveType",
+      "StartDate",
+      "EndDate",
+      "Reason"
+    ]
+  },
+  "condition": {
+    "source": "Approval outcome",
+    "operator": "equals",
+    "value": "Approve"
+  },
+  "branches": {
+    "approved": {
+      "condition": "Outcome equals Approve",
+      "actions": [
+        {
+          "connector": "SharePoint",
+          "action": "Update item",
+          "itemIdSource": "Trigger item ID",
+          "preserveRequiredFields": true,
+          "fields": {
+            "Status": "Approved",
+            "ManagerComments": "Approval response comments"
+          }
+        },
+        {
+          "connector": "Office 365 Outlook",
+          "action": "Send an email (V2)",
+          "recipientField": "EmployeeEmail",
+          "subject": "Leave Request Approved",
+          "body": "Your leave request has been approved by your manager."
+        }
+      ]
+    },
+    "rejected": {
+      "condition": "Outcome equals Reject",
+      "actions": [
+        {
+          "connector": "SharePoint",
+          "action": "Update item",
+          "itemIdSource": "Trigger item ID",
+          "preserveRequiredFields": true,
+          "fields": {
+            "Status": "Rejected",
+            "ManagerComments": "Approval response comments"
+          }
+        },
+        {
+          "connector": "Office 365 Outlook",
+          "action": "Send an email (V2)",
+          "recipientField": "EmployeeEmail",
+          "subject": "Leave Request Rejected",
+          "body": "Your leave request has been rejected. Please contact your manager for further details."
+        }
+      ]
+    }
+  },
+  "plannedErrorHandling": {
+    "enabled": false,
+    "scenarios": [
+      "Invalid manager email",
+      "Approval timeout",
+      "SharePoint update failure",
+      "Email delivery failure"
+    ],
+    "proposedActions": [
+      "Review flow run history",
+      "Configure run after conditions",
+      "Log failed actions",
+      "Notify an authorized administrator"
+    ]
+  },
+  "testing": {
+    "status": "Not executed",
+    "sampleData": "../sample-data/leave-requests.csv",
+    "scenarios": [
+      "Successful approval",
+      "Successful rejection",
+      "Employee notification",
+      "SharePoint status update"
+    ]
+  },
+  "security": {
+    "sampleDataOnly": true,
+    "credentialsIncluded": false,
+    "authenticatedConnectionsRequired": true
+  },
+  "notes": "This JSON file is a conceptual configuration reference. Dynamic values and connector connections must be configured manually in Microsoft Power Automate. It is not a native workflow export."
+}
