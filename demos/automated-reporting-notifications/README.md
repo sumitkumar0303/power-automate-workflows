@@ -1,6 +1,6 @@
 
 # Automated Reporting & Notifications
-
+![Automated Reporting and Notifications - Workflow Illustration](../../assets/automated-reporting-notifications.png)
 ## Project Overview
 
 A Microsoft Power Automate Cloud demo designed to automate scheduled business reporting, process Excel records, calculate summary metrics, and deliver formatted email reports to designated recipients.
