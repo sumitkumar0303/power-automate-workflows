@@ -1,6 +1,6 @@
 
 # Microsoft Power Automate Workflows
-
+![Microsoft Power Automate Workflows](assets/repository-cover.png)
 A personal technical portfolio focused on Microsoft Power Automate Cloud and business process automation.
 
 This repository documents practical workflow designs and automation demonstrations for common business processes, including approvals, document management, reporting, and notifications.
