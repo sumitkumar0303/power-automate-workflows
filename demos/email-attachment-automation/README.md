@@ -1,6 +1,6 @@
 
 # Email Attachment Automation
-
+![Email Attachment Automation - Workflow Illustration](../../assets/email-attachment-automation.png)
 ## Project Overview
 
 A Microsoft Power Automate Cloud demo designed to automatically process incoming email attachments, store supported documents in SharePoint, and maintain a centralized processing log.
