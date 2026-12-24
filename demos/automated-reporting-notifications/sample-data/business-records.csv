@@ -1,0 +1,17 @@
+
+RecordID,RecordDate,Department,Category,Description,Amount,Status
+REC-001,2027-01-11,Sales,Order,Product order processing,850.00,Completed
+REC-002,2027-01-11,Finance,Invoice,Customer invoice processing,1200.00,Completed
+REC-003,2027-01-11,Operations,Service,Service request processing,450.00,Completed
+REC-004,2027-01-11,Sales,Order,New customer order,750.00,Completed
+REC-005,2027-01-11,Finance,Payment,Payment reconciliation,600.00,Completed
+REC-006,2027-01-11,Operations,Service,Maintenance service request,350.00,Completed
+REC-007,2027-01-11,Sales,Order,Product renewal order,650.00,Completed
+REC-008,2027-01-11,Finance,Invoice,Pending invoice approval,950.00,Pending
+REC-009,2027-01-11,Operations,Service,Pending service request,400.00,Pending
+REC-010,2027-01-11,Sales,Order,Cancelled customer order,500.00,Cancelled
+REC-011,2027-01-12,Sales,Order,New product order,1100.00,Completed
+REC-012,2027-01-12,Finance,Payment,Customer payment processing,800.00,Completed
+REC-013,2027-01-12,Operations,Service,Equipment service request,300.00,Pending
+REC-014,2027-01-12,Sales,Order,Cancelled renewal order,450.00,Cancelled
+REC-015,2027-01-12,Finance,Invoice,Invoice reconciliation,700.00,Completed
