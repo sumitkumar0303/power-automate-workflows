@@ -1,0 +1,6 @@
+Title,EmployeeName,EmployeeEmail,ManagerEmail,LeaveType,StartDate,EndDate,Reason,Status,ManagerComments
+LR-001,Alex Morgan,alex@example.com,manager@example.com,Annual,2027-01-11,2027-01-12,Personal commitment,Pending,
+LR-002,Jordan Lee,jordan@example.com,manager@example.com,Sick,2027-01-13,2027-01-13,Medical appointment,Pending,
+LR-003,Taylor Smith,taylor@example.com,manager@example.com,Personal,2027-01-15,2027-01-15,Family commitment,Pending,
+LR-004,Casey Brown,casey@example.com,manager@example.com,Annual,2027-01-18,2027-01-20,Planned vacation,Pending,
+LR-005,Jamie Wilson,jamie@example.com,manager@example.com,Annual,2027-01-25,2027-01-26,Personal travel,Pending,
