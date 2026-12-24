@@ -1,0 +1,171 @@
+
+{
+  "project": {
+    "name": "Email Attachment Automation",
+    "version": "1.0.0",
+    "author": "Sumit Kumar",
+    "platform": "Microsoft Power Automate Cloud",
+    "type": "Technical Portfolio Demo",
+    "status": "Documented workflow design",
+    "importable": false
+  },
+  "configuration": {
+    "mailboxFolder": "YOUR_TEST_MAILBOX_FOLDER",
+    "sharePointSite": "YOUR_SHAREPOINT_SITE_URL",
+    "documentLibrary": "Email Attachments",
+    "processingLogList": "Attachment Processing Log",
+    "notificationRecipient": "admin@example.com"
+  },
+  "connectors": [
+    {
+      "name": "Office 365 Outlook",
+      "purpose": "Email monitoring, attachment retrieval and notifications"
+    },
+    {
+      "name": "SharePoint",
+      "purpose": "Document storage and processing logs"
+    }
+  ],
+  "trigger": {
+    "connector": "Office 365 Outlook",
+    "action": "When a new email arrives (V3)",
+    "onlyWithAttachments": true,
+    "includeAttachments": false
+  },
+  "attachmentProcessing": {
+    "action": "Apply to each",
+    "input": "Email attachment metadata",
+    "executionMode": "Sequential",
+    "excludeInlineAttachments": true,
+    "caseInsensitiveExtensionCheck": true,
+    "supportedExtensions": [
+      ".pdf",
+      ".docx",
+      ".xlsx",
+      ".csv"
+    ]
+  },
+  "validation": {
+    "conditions": [
+      "Attachment is not inline",
+      "File extension is supported"
+    ],
+    "operator": "AND"
+  },
+  "branches": {
+    "supported": {
+      "actions": [
+        {
+          "connector": "Office 365 Outlook",
+          "action": "Get Attachment (V2)",
+          "messageIdSource": "Trigger Message ID",
+          "attachmentIdSource": "Current attachment ID"
+        },
+        {
+          "action": "Compose",
+          "purpose": "Generate unique filename",
+          "filenamePattern": "YYYYMMDD_HHMMSS_GUID_OriginalFileName",
+          "expressionExample": "concat(formatDateTime(utcNow(),'yyyyMMdd_HHmmss'),'_',guid(),'_',items('Apply_to_each')?['name'])"
+        },
+        {
+          "connector": "SharePoint",
+          "action": "Create file",
+          "destination": "Email Attachments",
+          "fileNameSource": "Generated filename",
+          "fileContentSource": "Retrieved attachment content"
+        },
+        {
+          "connector": "SharePoint",
+          "action": "Create item",
+          "list": "Attachment Processing Log",
+          "status": "Saved"
+        }
+      ]
+    },
+    "unsupported": {
+      "actions": [
+        {
+          "connector": "SharePoint",
+          "action": "Create item",
+          "list": "Attachment Processing Log",
+          "status": "Skipped",
+          "reason": "Unsupported file type or inline attachment"
+        }
+      ]
+    }
+  },
+  "processingLog": {
+    "fields": [
+      "Title",
+      "EmailSubject",
+      "SenderEmail",
+      "MessageID",
+      "AttachmentID",
+      "OriginalFileName",
+      "SavedFileName",
+      "ReceivedDate",
+      "ProcessedDate",
+      "Status",
+      "FileLink",
+      "ErrorDetails"
+    ],
+    "supportedStatuses": [
+      "Saved",
+      "Skipped",
+      "Failed"
+    ]
+  },
+  "notification": {
+    "connector": "Office 365 Outlook",
+    "action": "Send an email (V2)",
+    "executionStage": "After attachment processing",
+    "subject": "Email Attachment Processing Summary",
+    "summaryFields": [
+      "Original email subject",
+      "Processing date",
+      "Saved attachment count",
+      "Skipped attachment count",
+      "Failed attachment count"
+    ]
+  },
+  "plannedErrorHandling": {
+    "enabled": false,
+    "approach": "Scope actions and Configure run after",
+    "scenarios": [
+      "Attachment retrieval failure",
+      "Invalid filename",
+      "SharePoint connection failure",
+      "Insufficient permissions",
+      "Notification failure"
+    ],
+    "proposedActions": [
+      "Record failure details when logging is available",
+      "Increment failed attachment counter",
+      "Continue processing where appropriate",
+      "Review flow run history"
+    ]
+  },
+  "testing": {
+    "status": "Not executed",
+    "sampleData": "../sample-data/email-attachments.csv",
+    "scenarios": [
+      "Single supported attachment",
+      "Multiple attachments",
+      "Unsupported file extension",
+      "Inline attachment",
+      "Repeated filename",
+      "Uppercase file extension",
+      "SharePoint connection failure",
+      "Processing summary notification"
+    ]
+  },
+  "security": {
+    "sampleDataOnly": true,
+    "credentialsIncluded": false,
+    "authenticatedConnectionsRequired": true,
+    "authorizedMailboxRequired": true,
+    "fileExtensionValidationOnly": true,
+    "malwareScanningImplemented": false
+  },
+  "notes": "This JSON file is a conceptual configuration reference, not a native Power Automate export. Connector connections, dynamic values, expressions, counters, filename validation and error handling must be configured and tested manually."
+}
